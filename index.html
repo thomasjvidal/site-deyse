@@ -141,27 +141,34 @@
             text-align: center;
             padding-top: 2rem;
             overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .profile-image-container {
             width: 100%;
-            max-width: 400px;
-            aspect-ratio: 0.8; /* Taller aspect ratio */
-            margin: 0 auto;
+            aspect-ratio: 0.8;
             border-radius: 50% 50% 0 0;
             overflow: hidden;
             position: relative;
-            background-color: #000; /* Fallback */
+            background-color: #000;
         }
 
         .profile-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.8; /* Darken slightly for text readability */
+            opacity: 0.85;
+            transition: transform 0.5s ease;
         }
 
-        .profile-overlay {
+        .profile-content {
             position: absolute;
             top: 0;
             left: 0;
@@ -171,9 +178,10 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%);
             color: white;
             padding: 2rem;
+            z-index: 2;
         }
 
         .profile-name {
@@ -181,6 +189,14 @@
             font-size: 3.5rem;
             line-height: 1.1;
             margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .profile-handle {
+            display: block; 
+            font-size: 1.2rem; 
+            margin-bottom: 0.5rem; 
+            font-family: 'Cormorant Garamond', serif;
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
@@ -1087,10 +1103,9 @@
                 min-width: 250px;
             }
 
-            /* Profile Section - Larger & Better Proportioned */
-            .profile-image-container {
+            /* Profile Section - Tablet */
+            .profile-wrapper {
                 max-width: 600px;
-                margin-bottom: 0;
             }
 
             .profile-name {
@@ -1163,6 +1178,57 @@
 
             .location-card {
                 padding: 5rem;
+            }
+
+            /* Profile Side-by-Side Redesign */
+            .profile-footer {
+                padding: 8rem 2rem;
+            }
+
+            .profile-wrapper {
+                max-width: 1100px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5rem;
+            }
+            
+            .profile-image-container {
+                flex: 1;
+                max-width: 450px;
+                border-radius: 200px 200px 0 0; /* More elegant arch */
+                aspect-ratio: 0.85;
+                box-shadow: var(--shadow-medium);
+            }
+            
+            .profile-content {
+                position: static; /* Remove absolute positioning */
+                flex: 1;
+                background: none; /* No gradient overlay */
+                color: var(--color-text-dark); /* Dark text */
+                align-items: flex-start;
+                text-align: left;
+                padding: 0;
+            }
+            
+            .profile-name {
+                color: var(--color-text-dark);
+                font-size: 6rem;
+                text-shadow: none;
+                margin-bottom: 1rem;
+            }
+            
+            .profile-handle {
+                color: var(--color-primary-dark);
+                font-size: 1.5rem;
+                text-shadow: none;
+                margin-bottom: 1rem;
+            }
+            
+            .profile-role {
+                color: var(--color-text);
+                text-shadow: none;
+                font-size: 1.1rem;
             }
         }
     </style>
@@ -1342,11 +1408,13 @@
 
         <!-- Profile Footer Section -->
         <div class="profile-footer reveal">
-            <div class="profile-image-container">
-                <img src="https://i.imgur.com/TCa4ghY.jpeg" alt="Dra. Deyse Oliveira" class="profile-image">
-                <div class="profile-overlay">
+            <div class="profile-wrapper">
+                <div class="profile-image-container">
+                    <img src="https://i.imgur.com/TCa4ghY.jpeg" alt="Dra. Deyse Oliveira" class="profile-image">
+                </div>
+                <div class="profile-content">
                     <h2 class="profile-name">Dra. Deyse<br>Oliveira</h2>
-                    <span style="display: block; font-size: 1.2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif;">@dradeyseoliveira</span>
+                    <span class="profile-handle">@dradeyseoliveira</span>
                     <span class="profile-role">Cirurgiã Plástica</span>
                 </div>
             </div>
