@@ -1074,33 +1074,33 @@
         @media (min-width: 768px) {
             /* CTA Section - Side by Side Buttons & Larger Text */
             .cta-section {
-                padding: 6rem 2rem;
+                padding: 5rem 2rem;
             }
 
             .cta-title {
-                font-size: 4rem;
+                font-size: 3.5rem;
             }
 
             .cta-title .cta-highlight {
-                font-size: 6rem;
+                font-size: 5rem;
             }
 
             .cta-text {
-                font-size: 1.2rem;
-                max-width: 800px;
+                font-size: 1.1rem;
+                max-width: 700px;
             }
 
             .cta-buttons {
                 flex-direction: row;
                 justify-content: center;
-                gap: 2rem;
+                gap: 1.5rem;
                 max-width: none;
             }
 
             .btn-schedule {
-                padding: 1.2rem 3rem;
-                font-size: 1.1rem;
-                min-width: 250px;
+                padding: 1rem 2.5rem;
+                font-size: 1rem;
+                min-width: 220px;
             }
 
             /* Profile Section - Tablet */
@@ -1109,103 +1109,111 @@
             }
 
             .profile-name {
-                font-size: 5rem;
+                font-size: 4.5rem;
             }
 
             .profile-role {
-                font-size: 1.1rem;
+                font-size: 1rem;
             }
 
             .social-section {
                 padding-top: 4rem;
-                margin-top: -80px;
+                margin-top: -60px;
             }
 
             .social-icons {
-                gap: 2.5rem;
-            }
-
-            .social-icon {
-                width: 60px;
-                height: 60px;
-                font-size: 1.4rem;
-            }
-            
-            .social-icon.whatsapp-main {
-                width: 70px;
-                height: 70px;
-                font-size: 1.8rem;
-                margin-top: -5px;
+                gap: 2rem;
             }
         }
 
-        /* Large Desktop Adjustments */
+        /* Large Desktop Adjustments (Laptops & Monitors) */
         @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px; /* Limite seguro para conteúdo */
+            }
+
             .hero {
-                padding: 6rem 0;
-                gap: 5rem;
+                padding: 4rem 2rem;
+                gap: 3rem;
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
                 max-width: 1100px;
                 margin: 0 auto;
             }
             
+            .hero-content {
+                max-width: 50%;
+            }
+
+            .hero-image-wrapper {
+                max-width: 45%;
+                justify-content: flex-end;
+            }
+
             .hero-image-container {
-                max-width: 500px;
+                max-width: 400px;
+                margin-bottom: 0;
             }
 
             .hero h1 {
-                font-size: 6rem;
+                font-size: clamp(3.5rem, 5vw, 5.5rem); /* Fluido: cresce com a tela */
+                line-height: 1.1;
             }
 
             .services-container {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 2.5rem;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
             }
 
+            /* Em telas menores de 1200px, talvez 2 colunas fiquem melhor, mas 3 funcionam se o card for flexível */
             .service-card {
-                min-width: 0; /* Prevents overflow in grid */
+                min-width: 0; 
                 height: 100%;
             }
 
             .maps-container {
                 flex-wrap: nowrap;
-                gap: 3rem;
+                gap: 2rem;
             }
 
             .map-card {
-                min-width: 0; /* Flexbox safety */
+                flex: 1;
+                min-width: 0;
             }
 
             .location-card {
-                padding: 5rem;
+                padding: 4rem;
             }
 
             /* Profile Side-by-Side Redesign */
             .profile-footer {
-                padding: 8rem 2rem;
+                padding: 6rem 2rem;
+                background-color: var(--color-bg);
             }
 
             .profile-wrapper {
-                max-width: 1100px;
+                max-width: 1000px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 5rem;
+                gap: 3rem; /* Reduzido de 5rem para caber melhor */
             }
             
             .profile-image-container {
-                flex: 1;
-                max-width: 450px;
-                border-radius: 200px 200px 0 0; /* More elegant arch */
+                flex: 0 0 45%; /* Fixo em 45% da largura */
+                max-width: 400px;
+                border-radius: 200px 200px 0 0;
                 aspect-ratio: 0.85;
                 box-shadow: var(--shadow-medium);
             }
             
             .profile-content {
-                position: static; /* Remove absolute positioning */
+                position: static;
                 flex: 1;
-                background: none; /* No gradient overlay */
-                color: var(--color-text-dark); /* Dark text */
+                background: none;
+                color: var(--color-text-dark);
                 align-items: flex-start;
                 text-align: left;
                 padding: 0;
@@ -1213,14 +1221,14 @@
             
             .profile-name {
                 color: var(--color-text-dark);
-                font-size: 6rem;
+                font-size: clamp(4rem, 6vw, 6rem); /* Fluido */
                 text-shadow: none;
-                margin-bottom: 1rem;
+                margin-bottom: 0.5rem;
             }
             
             .profile-handle {
                 color: var(--color-primary-dark);
-                font-size: 1.5rem;
+                font-size: 1.4rem;
                 text-shadow: none;
                 margin-bottom: 1rem;
             }
@@ -1228,7 +1236,22 @@
             .profile-role {
                 color: var(--color-text);
                 text-shadow: none;
-                font-size: 1.1rem;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Extra Large Screens (Full HD+) */
+        @media (min-width: 1400px) {
+             .container {
+                max-width: 1400px;
+            }
+            
+            .hero h1 {
+                font-size: 6rem;
+            }
+            
+            .profile-wrapper {
+                gap: 5rem;
             }
         }
     </style>
